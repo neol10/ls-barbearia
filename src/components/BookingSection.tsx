@@ -4,7 +4,7 @@ export default function BookingSection() {
   return (
     <section
       id="localizacao"
-      className="relative overflow-hidden border-t border-[#F3EEE5]/10 bg-[#080808] py-28 sm:py-36 lg:py-44"
+      className="relative overflow-hidden border-t border-[#F3EEE5]/10 bg-[#080808] py-20 sm:py-32 lg:py-44"
     >
       {/* Atmosfera real da barbearia em plano de fundo controlado */}
       <img
@@ -19,12 +19,12 @@ export default function BookingSection() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080808] via-[#080808]/75 to-[#080808]"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center sm:px-10">
+      <div className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-10">
         <p className="text-[11px] font-medium tracking-[0.3em] text-[#E6BE78] uppercase">
           {BRAND.name} · {BRAND.city}
         </p>
 
-        <h2 className="mt-6 font-serif text-5xl font-medium leading-[1.02] tracking-[-0.02em] text-[#F3EEE5] sm:text-6xl lg:text-[4.75rem]">
+        <h2 className="mt-5 font-serif text-[2.6rem] font-medium leading-[1.03] tracking-[-0.02em] text-[#F3EEE5] sm:mt-6 sm:text-6xl lg:text-[4.75rem]">
           Sua melhor versão
           <br />
           começa aqui.

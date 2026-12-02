@@ -15,10 +15,15 @@ export default function Header() {
     };
 
     const handleScrollFallback = () => {
+      const nextSection = document.getElementById("a-barbearia");
+      if (nextSection) {
+        const nextTop = nextSection.getBoundingClientRect().top;
+        setIsSolid(nextTop <= 88);
+        return;
+      }
       const heroEl = document.getElementById("inicio");
       if (!heroEl) return;
       const rect = heroEl.getBoundingClientRect();
-      // Fallback caso reduced-motion ou sem pin
       if (rect.bottom <= 88) {
         setIsSolid(true);
       } else if (window.scrollY < 40) {
@@ -54,18 +59,18 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
           isSolid || menuOpen
             ? "border-b border-[#F3EEE5]/10 bg-[#080808]"
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-10 md:h-20 lg:px-14">
           {/* Logo oficial LS BARBEARIA */}
           <a
             href="#inicio"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-3.5 focus-visible:outline-none"
+            className="flex items-center gap-3 focus-visible:outline-none md:gap-3.5"
             aria-label="LS Barbearia — Ir para o início"
           >
             <img
@@ -73,9 +78,9 @@ export default function Header() {
               alt="Logo oficial LS Barbearia"
               width={40}
               height={40}
-              className="h-10 w-10 object-contain"
+              className="h-8 w-8 object-contain md:h-10 md:w-10"
             />
-            <span className="font-serif text-lg font-medium tracking-[0.16em] text-[#F3EEE5] uppercase sm:text-xl">
+            <span className="font-serif text-base font-medium tracking-[0.16em] text-[#F3EEE5] uppercase sm:text-lg md:text-xl">
               {BRAND.name}
             </span>
           </a>
@@ -129,7 +134,7 @@ export default function Header() {
       <div
         id="mobile-navigation"
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#080808] px-6 pb-10 pt-28 transition-[opacity,transform] duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#080808] px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top)+5.5rem)] transition-[opacity,transform] duration-300 lg:hidden ${
           menuOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-3 opacity-0"
@@ -142,7 +147,7 @@ export default function Header() {
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="border-b border-[#F3EEE5]/10 py-5 font-serif text-3xl font-normal tracking-[0.02em] text-[#F3EEE5] transition-colors duration-200 active:text-[#E6BE78]"
+              className="border-b border-[#F3EEE5]/10 py-4 font-serif text-2xl font-normal tracking-[0.02em] text-[#F3EEE5] transition-colors duration-200 active:text-[#E6BE78] sm:py-5 sm:text-3xl"
             >
               {link.label}
             </a>

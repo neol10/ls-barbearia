@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { BRAND } from "@/lib/constants";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 type VideoMode = "desktop" | "mobile";
 
@@ -236,7 +237,7 @@ export default function CinematicHero() {
         phase1Ref.current,
         {
           autoAlpha: 0,
-          y: -18,
+          y: isMobile ? -10 : -18,
           filter: "blur(3px)",
           duration: 0.06,
           ease: "power2.inOut",
@@ -412,7 +413,7 @@ export default function CinematicHero() {
       id="inicio"
       ref={sectionRef}
       aria-label="Apresentação cinematográfica LS Barbearia"
-      className="relative h-[100dvh] w-full overflow-hidden bg-[#080808]"
+      className="relative h-[100svh] w-full overflow-hidden bg-[#080808] md:h-[100dvh]"
     >
       {/* Vídeo exclusivo para o dispositivo atual (nunca carrega desktop e mobile juntos) */}
       {videoSrc && (
@@ -433,7 +434,7 @@ export default function CinematicHero() {
       {/* Gradiente superior permanente e discreto para legibilidade do Header transparente */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#080808]/80 via-[#080808]/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-44 bg-gradient-to-b from-[#080808]/88 via-[#080808]/45 to-transparent md:h-32"
       />
 
       {/* Scrim localizado à esquerda (Desktop Fases 01, 02 e 04) */}
@@ -454,20 +455,20 @@ export default function CinematicHero() {
       <div
         ref={scrimBottomRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[52%] bg-gradient-to-t from-[#080808]/95 via-[#080808]/55 to-transparent md:h-[44%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[50%] bg-gradient-to-t from-[#080808]/95 via-[#080808]/55 to-transparent md:h-[44%]"
       />
 
       {/* ─── CAMADA DE NARRATIVA CINEMATOGRÁFICA ─── */}
-      <div className="relative z-20 mx-auto h-full w-full max-w-7xl px-6 sm:px-10 lg:px-14">
+      <div className="relative z-20 mx-auto h-full w-full max-w-7xl px-5 sm:px-10 lg:px-14">
         {/* FASE 01 — 0% a 22% */}
         <div
           ref={phase1Ref}
-          className="pointer-events-none absolute inset-x-6 top-28 sm:inset-x-10 md:inset-x-auto md:left-10 md:top-1/2 md:max-w-xl md:-translate-y-1/2 lg:left-14"
+          className="pointer-events-none absolute inset-x-5 top-[calc(env(safe-area-inset-top)+6.75rem)] sm:inset-x-10 md:inset-x-auto md:left-10 md:top-1/2 md:max-w-xl md:-translate-y-1/2 lg:left-14"
         >
-          <p className="mb-3.5 text-[11px] font-medium tracking-[0.32em] text-[#E6BE78] uppercase sm:text-xs">
+          <p className="mb-2.5 text-[10px] font-medium tracking-[0.3em] text-[#E6BE78] uppercase sm:mb-3.5 sm:text-xs">
             {BRAND.name}
           </p>
-          <h1 className="hero-text-shadow font-serif text-[2.65rem] font-medium leading-[1.02] tracking-[-0.02em] text-[#F3EEE5] sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="hero-text-shadow font-serif text-[clamp(2.2rem,9.8vw,3.4rem)] font-medium leading-[1.03] tracking-[-0.02em] text-[#F3EEE5] md:text-6xl lg:text-[4.6rem]">
             O estilo começa
             <br />
             nos detalhes.
@@ -477,23 +478,23 @@ export default function CinematicHero() {
         {/* Indicador "Role para explorar" */}
         <div
           ref={scrollCueRef}
-          className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-3 md:bottom-10"
+          className="pointer-events-none absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col items-center gap-2.5 md:bottom-10 md:gap-3"
         >
-          <span className="text-[11px] font-medium tracking-[0.26em] text-[#F3EEE5]/80 uppercase">
+          <span className="text-[10px] font-medium tracking-[0.26em] text-[#F3EEE5]/85 uppercase sm:text-[11px]">
             Role para explorar
           </span>
-          <span className="block h-8 w-px bg-gradient-to-b from-[#E6BE78] to-transparent" />
+          <span className="block h-6 w-px bg-gradient-to-b from-[#E6BE78] to-transparent md:h-8" />
         </div>
 
         {/* FASE 02 — 22% a 48% */}
         <div
           ref={phase2Ref}
-          className="pointer-events-none absolute inset-x-6 bottom-12 sm:inset-x-10 md:inset-x-auto md:bottom-auto md:left-10 md:top-1/2 md:max-w-lg md:-translate-y-1/2 lg:left-14"
+          className="pointer-events-none absolute inset-x-5 bottom-[max(2.25rem,env(safe-area-inset-bottom))] sm:inset-x-10 md:inset-x-auto md:bottom-auto md:left-10 md:top-1/2 md:max-w-lg md:-translate-y-1/2 lg:left-14"
         >
-          <h2 className="hero-text-shadow font-serif text-[2.5rem] font-medium leading-[1.04] tracking-[-0.02em] text-[#F3EEE5] sm:text-6xl lg:text-[4.4rem]">
+          <h2 className="hero-text-shadow font-serif text-[clamp(2.15rem,9.2vw,3.3rem)] font-medium leading-[1.04] tracking-[-0.02em] text-[#F3EEE5] md:text-6xl lg:text-[4.4rem]">
             Eleve seu padrão.
           </h2>
-          <p className="hero-text-shadow mt-4 max-w-sm text-sm font-light leading-relaxed tracking-[0.02em] text-[#F3EEE5]/90 sm:text-base md:text-lg">
+          <p className="hero-text-shadow mt-3 max-w-xs text-sm font-light leading-relaxed tracking-[0.02em] text-[#F3EEE5]/90 sm:mt-4 sm:max-w-sm sm:text-base md:text-lg">
             Mais que um corte. Uma experiência.
           </p>
         </div>
@@ -501,9 +502,9 @@ export default function CinematicHero() {
         {/* FASE 03 — 48% a 75% */}
         <div
           ref={phase3Ref}
-          className="pointer-events-none absolute inset-x-6 bottom-12 sm:inset-x-10 md:inset-x-auto md:bottom-auto md:right-10 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:text-right lg:right-14"
+          className="pointer-events-none absolute inset-x-5 bottom-[max(2.25rem,env(safe-area-inset-bottom))] sm:inset-x-10 md:inset-x-auto md:bottom-auto md:right-10 md:top-1/2 md:max-w-md md:-translate-y-1/2 md:text-right lg:right-14"
         >
-          <h2 className="hero-text-shadow font-serif text-[2.65rem] font-medium leading-[1.02] tracking-[-0.02em] text-[#F3EEE5] sm:text-6xl lg:text-[4.5rem]">
+          <h2 className="hero-text-shadow font-serif text-[clamp(2.25rem,9.5vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.02em] text-[#F3EEE5] md:text-6xl lg:text-[4.5rem]">
             Precisão.
             <br />
             Técnica.
@@ -515,22 +516,22 @@ export default function CinematicHero() {
         {/* FASE 04 — 75% a 100% (Posicionada para preservar logo LS no fundo e máquina à direita) */}
         <div
           ref={phase4Ref}
-          className="absolute inset-x-6 bottom-10 sm:inset-x-10 md:bottom-14 md:left-10 md:right-auto md:max-w-md lg:bottom-16 lg:left-14"
+          className="absolute inset-x-5 bottom-[max(1.75rem,env(safe-area-inset-bottom))] sm:inset-x-10 md:bottom-14 md:left-10 md:right-auto md:max-w-md lg:bottom-16 lg:left-14"
         >
-          <h2 className="hero-text-shadow font-serif text-[2.45rem] font-medium leading-[1.02] tracking-[-0.02em] text-[#F3EEE5] sm:text-5xl lg:text-[4.1rem]">
+          <h2 className="hero-text-shadow font-serif text-[clamp(2.1rem,9vw,3.2rem)] font-medium leading-[1.03] tracking-[-0.02em] text-[#F3EEE5] md:text-5xl lg:text-[4.1rem]">
             Aqui, cada
             <br />
             detalhe importa.
           </h2>
-          <p className="hero-text-shadow mt-3.5 max-w-sm text-sm font-light leading-relaxed text-[#F3EEE5]/90 sm:text-base">
+          <p className="hero-text-shadow mt-2.5 max-w-xs text-sm font-light leading-relaxed text-[#F3EEE5]/90 sm:mt-3.5 sm:max-w-sm sm:text-base">
             Sua melhor versão começa na LS.
           </p>
-          <div className="mt-6">
+          <div className="mt-5 sm:mt-6">
             <a
               href={BRAND.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-tactile btn-gold inline-flex min-h-[48px] items-center justify-center bg-[#C69A45] px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#080808] uppercase"
+              className="btn-tactile btn-gold inline-flex min-h-[48px] w-full items-center justify-center bg-[#C69A45] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#080808] uppercase sm:w-auto sm:px-8"
             >
               Agende seu horário
             </a>
